@@ -66,6 +66,7 @@ RadioSub, uçtan uca eğitilmiş bir model **değildir**. Tarayıcı içinde üc
 | 🌐 | **Çeviri** | MyMemory API (birincil) + Lingva (yedek) — ücretsiz, API anahtarı gerekmez |
 | 🔍 | **Dil Tespiti** | Google Translate resmi olmayan endpoint — hızlı, güvenilir, anahtar gerekmez |
 | 📱 | **Mobil Öncelikli** | Android Chrome + mikrofon ile mükemmel çalışır — hoparlöre tut, altyazı gelir |
+| 🗣️ | **10 Arayüz Dili** | Türkçe, English, Deutsch, Español, Français, Italiano, Português, Русский, 中文, 日本語 — başlıktaki kutudan seçilir, telefonda da görünür |
 | ⚡ | **Backend Yok** | Saf HTML / CSS / JS — GitHub Pages'te ücretsiz yayınlanır |
 
 ---
@@ -215,6 +216,7 @@ Bu araç **kamu yayınlarını izleme, WebSDR keşfi, amatör radyo eğitim kull
 - Ses/Otomatik: yalnızca **tek** izin diyaloğu (Web Speech API mikrofonu kendisi yönetiyor)
 - Mors: tek `getUserMedia` çağrısı
 - Çift izin diyaloğu yok
+- Ses/Otomatik modda sinyal göstergesi gerçek ses seviyesi **değildir**: ikinci bir mikrofon izni açmamak için tanıma olaylarından üretilen bir etkinlik göstergesidir (ses var / konuşma var). Mors modunda gösterge gerçek seviyeyi gösterir
 
 ### Kullanılan Ücretsiz API'ler
 | API | Amaç | Limit |
@@ -237,10 +239,10 @@ radiosub/
 │   └── style.css           Retro CRT fosfor terminal arayüzü
 ├── js/
 │   ├── app.js              Ana kontrolcü, otomatik algılama mantığı
-│   ├── speech.js           Web Speech API sarmalayıcısı + VU metre
+│   ├── speech.js           Web Speech API sarmalayıcısı + etkinlik göstergesi
 │   ├── morse.js            CW çözücü (FFT + adaptif zamanlama)
 │   ├── translator.js       Çeviri + dil tespiti servisi
-│   └── i18n.js             TR/EN dil desteği + operatör kılavuzu
+│   └── i18n.js             10 arayüz dili + operatör kılavuzu
 ├── README.md               İngilizce dokümantasyon
 ├── README_TR.md            Türkçe dokümantasyon
 ├── LICENSE                 MIT

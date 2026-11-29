@@ -19,6 +19,24 @@
   --font-mono:    'Share Tech Mono', monospace;
 }
 
+/* VT323 ve Share Tech Mono yalnızca Latin harflerini içerir.
+   Kiril, Çince ve Japonca için cihazdaki eş aralıklı / yerel fontlara düşülür;
+   Latin harfleri (RADIOSUB, WPM, CW...) retro fontta kalır. */
+html[lang="ru"] {
+  --font-display: 'VT323', 'Consolas', 'Lucida Console', 'DejaVu Sans Mono', 'Courier New', monospace;
+  --font-mono:    'Share Tech Mono', 'Consolas', 'Lucida Console', 'DejaVu Sans Mono', 'Courier New', monospace;
+}
+html[lang="zh-Hans"] {
+  --font-display: 'VT323', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
+  --font-mono:    'Share Tech Mono', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
+}
+html[lang="ja"] {
+  --font-display: 'VT323', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+  --font-mono:    'Share Tech Mono', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+}
+/* Harf aralığı Latin için ayarlı; bu yazılarda daraltılır */
+html[lang="zh-Hans"] *, html[lang="ja"] * { letter-spacing: 0 !important; }
+
 /* ══════════════════════════════════════════════
    RESET & BASE
 ══════════════════════════════════════════════ */
@@ -113,21 +131,20 @@ header {
 }
 .header-link:hover { border-color: var(--ph-dim); color: var(--ph); }
 
-.lang-toggle { display: flex; gap: 4px; }
-.lang-btn {
-  background: none;
+/* Arayüz dili kutusu (başlıkta) */
+select.ui-lang {
+  width: auto;
+  min-width: 132px;
+  padding: 4px 26px 4px 8px;
   border: 1px solid #333;
-  color: var(--ph-dim);
-  font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 1px;
-  padding: 3px 8px;
-  cursor: pointer;
+  background-position: right 8px center;
   transition: all 0.15s;
 }
-.lang-btn:hover { border-color: var(--ph-dim); color: var(--ph); }
-.lang-btn.active {
-  border-color: var(--ph);
+select.ui-lang:hover,
+select.ui-lang:focus {
+  border-color: var(--ph-dim);
   color: var(--ph);
   box-shadow: 0 0 6px var(--ph-glow);
 }
@@ -200,7 +217,7 @@ main {
 }
 
 /* ── Toggle buttons (mode / source) ── */
-.toggle-group { display: flex; gap: 6px; }
+.toggle-group { display: flex; gap: 6px; flex-wrap: wrap; }
 .toggle-btn {
   font-family: var(--font-display);
   font-size: 18px;
@@ -604,12 +621,27 @@ footer a:hover { color: var(--ph-dim); }
 /* ══════════════════════════════════════════════
    RESPONSIVE
 ══════════════════════════════════════════════ */
+.status-msg { min-width: 0; }
+.guide-tabs { flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .header-meta > .header-link { display: none; }
+}
 @media (max-width: 600px) {
+  .status-bar { flex-wrap: wrap; row-gap: 6px; }
+  .morse-info { flex: 1 1 100%; min-width: 0; }
+  #morseRaw { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .device-name { font-size: 22px; letter-spacing: 2px; }
   #clockDisplay { font-size: 18px; }
   .lang-row { flex-direction: column; }
   .lang-arrow { display: none; }
   .crt-screen { font-size: 16px; }
   .vu-meter .vu-seg:nth-child(n+13) { display: none; }
-  .header-meta > :not(#clockDisplay) { display: none; }
+  header { padding: 0 12px; }
+  .header-inner { gap: 8px; }
+  .header-meta { gap: 8px; }
+  .device-name { min-width: 0; white-space: nowrap; overflow: hidden; }
+  .device-name span { display: none; }
+  select.ui-lang { min-width: 0; width: 118px; font-size: 12px; letter-spacing: 0; padding: 6px 22px 6px 8px; }
+  .toggle-btn { flex: 1 1 auto; padding: 8px 10px; letter-spacing: 1px; }
 }

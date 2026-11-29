@@ -15,14 +15,11 @@
 <header>
   <div class="header-inner">
     <div class="device-name">
-      RADIOSUB<span>// v1.0</span>
+      RADIOSUB<span>// v1.1</span>
     </div>
     <div class="header-meta">
       <span id="clockDisplay">00:00:00</span>
-      <div class="lang-toggle">
-        <button class="lang-btn" data-lang-btn="tr">TR</button>
-        <button class="lang-btn" data-lang-btn="en">EN</button>
-      </div>
+      <select class="ui-lang" id="uiLang" aria-label="Arayüz dili"></select>
       <a class="header-link" href="https://github.com/altunsumerve/radiosub" target="_blank" rel="noopener">[ GITHUB ]</a>
     </div>
   </div>
@@ -116,7 +113,7 @@
   <!-- ── STATUS BAR ── -->
   <div class="status-bar">
     <span class="status-code" id="statusCode">[HAZ]</span>
-    <span class="status-msg"  id="statusMsg">RADIOSUB v1.0 — HAZIR</span>
+    <span class="status-msg"  id="statusMsg">RADIOSUB v1.1 — HAZIR</span>
     <div class="vu-wrap">
       <span class="vu-label" data-i18n="vu-label">SİN</span>
       <div class="vu-meter" id="vuMeter">

@@ -67,8 +67,9 @@ class RadioSubApp {
 
     // ── Clear history ──
     document.getElementById('clearHistory').addEventListener('click', () => {
-      document.getElementById('historyBox').innerHTML =
-        '<span class="ph">// SESSION LOG EMPTY</span>';
+      const box = document.getElementById('historyBox');
+      box.innerHTML = '<span class="ph"></span>';
+      box.querySelector('.ph').textContent = t('history-empty');
     });
 
     // ── Guide tabs — only match inner panes (those with data-tab) ──
@@ -208,8 +209,8 @@ class RadioSubApp {
      Problem: Web Speech API lang='' defaults
      to OS language (e.g. Turkish) so it won't
      transcribe foreign audio.
-     Solution: cycle through top 6 languages
-     in 5s windows (6×5s = 30s total).
+     Solution: cycle through 7 languages
+     in 5s windows (7×5s = 35s total).
      Detection: Google Translate unofficial API
      (translate.googleapis.com, no key, CORS ok).
   ════════════════════════════════════════ */
@@ -234,8 +235,7 @@ class RadioSubApp {
       // Show current leader live
       const leader = this._getVoteWinner();
       if (leader) {
-        const name = LANG_NAMES[leader] || leader.toUpperCase();
-        document.getElementById('detectedLangDisplay').textContent = `${name.toUpperCase()} ?`;
+        document.getElementById('detectedLangDisplay').textContent = `${this._langName(leader)} ?`;
       }
     }, 1000);
 
@@ -308,13 +308,13 @@ class RadioSubApp {
     this._detectedLang = result.lang;
     clearTimeout(this._autoCheckTimer);
 
-    const name = LANG_NAMES[result.lang] || result.lang.toUpperCase();
+    const name = this._langName(result.lang);
     const votes = this._langVotes[result.lang]?.count || 1;
 
     document.getElementById('autoCountdown').textContent = '✓';
     document.getElementById('detectedLangDisplay').textContent =
-      `${name.toUpperCase()} (${votes}×)`;
-    this._setStatus('RX', t('msg-detected', name.toUpperCase()));
+      `${name} (${votes}×)`;
+    this._setStatus('RX', t('msg-detected', name));
 
     // Clear scan debris — start fresh in the confirmed language
     this.transcript  = '';
@@ -434,7 +434,7 @@ class RadioSubApp {
     const t       = new Date().toLocaleTimeString('en-GB', { hour12: false });
     const modeTag = this.mode.toUpperCase();
     const langTag = this._detectedLang
-      ? ` [${(LANG_NAMES[this._detectedLang] || this._detectedLang).toUpperCase()}]`
+      ? ` [${this._langName(this._detectedLang)}]`
       : '';
 
     item.innerHTML =
@@ -481,6 +481,15 @@ class RadioSubApp {
      HELPERS
   ════════════════════════════════════════ */
   _short(lang) { return String(lang).split('-')[0].toLowerCase(); }
+
+  // Dil adı, arayüz dilinde ve büyük harfle (i18n.js); yoksa İngilizce ad
+  _langName(code) {
+    if (typeof window.langName === 'function') {
+      const n = window.langName(code);
+      if (n && n.toLowerCase() !== String(code).toLowerCase()) return n;
+    }
+    return (LANG_NAMES[code] || String(code)).toUpperCase();
+  }
 
   _esc(t) {
     return String(t)

@@ -66,6 +66,7 @@ RadioSub is **not** an end-to-end trained model. It is an orchestrator that wire
 | 🌐 | **Translation** | MyMemory API (primary) + Lingva fallback — free, no API key needed |
 | 🔍 | **Language Detection** | Google Translate unofficial endpoint — fast, reliable, no key required |
 | 📱 | **Mobile First** | Works great on Android Chrome with microphone — point at any speaker |
+| 🗣️ | **10 Interface Languages** | Türkçe, English, Deutsch, Español, Français, Italiano, Português, Русский, 中文, 日本語 — picked from the box in the header, visible on phones too |
 | ⚡ | **No Backend** | Pure HTML / CSS / JS — deploys to GitHub Pages for free |
 
 ---
@@ -215,6 +216,7 @@ This tool is intended for **public broadcast monitoring, WebSDR exploration, ham
 - Voice/Auto: only **one** permission prompt (Web Speech API owns the mic)
 - Morse: one `getUserMedia` call
 - No duplicate permission dialogs
+- In Voice/Auto mode the signal meter is **not** a real audio level: to avoid opening a second microphone stream it is an activity indicator driven by recognition events (sound present / speech present). In Morse mode the meter shows the real level
 
 ### Free APIs Used
 | API | Purpose | Limit |
@@ -237,10 +239,10 @@ radiosub/
 │   └── style.css           Retro CRT phosphor terminal UI
 ├── js/
 │   ├── app.js              Main controller, auto-detect logic
-│   ├── speech.js           Web Speech API wrapper + VU meter
+│   ├── speech.js           Web Speech API wrapper + activity indicator
 │   ├── morse.js            CW decoder (FFT + adaptive timing)
 │   ├── translator.js       Translation + language detection
-│   └── i18n.js             TR/EN internationalization + operator guide
+│   └── i18n.js             10 interface languages + operator guide
 ├── README.md               English documentation
 ├── README_TR.md            Turkish documentation
 ├── LICENSE                 MIT
